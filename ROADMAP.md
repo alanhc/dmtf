@@ -33,8 +33,10 @@ A box is ticked only when the item is implemented and tested as described in the
 
 ## 3. MCTP control and SMBus/I2C binding
 
-- [ ] Control message codecs: Set/Get Endpoint ID, Get Endpoint UUID, Get MCTP Version Support, Get Message Type
-      Support.
+- [x] Control message codecs: Set/Get Endpoint ID, Get Endpoint UUID, Get MCTP Version Support, Get Message Type
+      Support, plus vendor defined message support, Resolve Endpoint ID, Get Network ID and Query Endpoint Advanced
+      Capabilities; responder and requester (`mctp/control`).
+- [ ] Bus owner EID assignment for downstream devices (static table first; SMBus ARP and UDIDs later).
 - [x] DSP0237 framing and PEC; target-mode reception separate from controller transmission (`mctp/smbus`, matching
       the embedded-go-hal `i2c.Writer` and `i2c.TargetReceiver` interfaces); NACK retries (PN1).
 - [ ] ASPEED I2C controller and target driver in aspeed-go implementing those interfaces; first exchange on hardware.
