@@ -41,6 +41,9 @@ The full design is in [docs/architecture.md](docs/architecture.md).
 - `mctp/smbus`: the SMBus/I2C transport binding (DSP0237): block write framing with PEC, and a `Port` that sends and
   receives packets through `Writer` and `Receiver` interfaces matching the Kyanite embedded-go-hal `i2c` package,
   without importing it.
+- `mctp/usb`: the USB transport binding (DSP0283), with and without packet spanning: header framing, a `Reader` that
+  splits bulk transfers into packets, and a `Port` that sends and receives through `PacketWriter` and `PacketReader`
+  interfaces matching the Kyanite embedded-go-hal `usb.Endpoint`, without importing it.
 - `ncsi`: NC-SI control packet codec (DSP0222): every command of the management controller's startup, link,
   filter and statistics set, responses with reason codes, AENs, and a `Manager` that probes packages and channels,
   configures one for pass-through and watches its link. No I/O: the caller moves the packets.
